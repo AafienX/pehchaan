@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pehchaan Kaun?</title>
+<meta name="description" content="10 questions. Guess what your friend picked.">
+<meta property="og:title" content="Pehchaan Kaun?">
+<meta property="og:description" content="10 questions. Guess what your friend picked.">
+<meta name="theme-color" content="#f7b3c5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23221c6b'/><text x='16' y='24' font-size='22' font-weight='700' text-anchor='middle' fill='%23f7b3c5' font-family='sans-serif'>?</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Khand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f7b3c5;--sky:#8fd0f4;--ink:#221c6b;--red:#cf1f33;--paper:#fff;--bg:var(--pink)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);transition:background .35s}
+body{font:400 17px/1.45 Hind,system-ui,sans-serif;color:var(--ink);min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+body.you{--bg:var(--sky)}
+html:has(body.you){background:var(--sky)}
+#app{max-width:460px;margin:0 auto;padding:22px 18px 40px}
+h1,h2,.q,.btn,.big,.stamp,.opt{font-family:Khand,Hind,sans-serif}
+h1{font-size:68px;line-height:.86;font-weight:700;letter-spacing:-1px}
+h2{font-size:32px;line-height:1.05;font-weight:700}
+p{max-width:38ch}
+.stack>*+*{margin-top:16px}
+.gap{margin-top:30px!important}
+.card{background:var(--paper);border:2px solid var(--ink);padding:16px;position:relative}
+.row{display:flex;gap:16px;align-items:flex-start}
+.photo{flex:none;width:96px;border:2px solid var(--ink);background:var(--sky);line-height:0;padding:0}
+.photo svg{width:100%;height:auto;display:block}
+.photo.s{width:42px}
+button.photo{cursor:pointer}
+label{display:block;font-weight:600}
+input{width:100%;font:600 21px Hind,sans-serif;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:6px 0;outline-offset:4px}
+input::placeholder{color:var(--ink);opacity:.45}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font-size:25px;line-height:1.1;font-weight:700;color:#fff;background:var(--ink);border:2px solid var(--ink);padding:14px 16px 11px;cursor:pointer}
+.btn:active{transform:translateY(2px)}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn.alt{background:none;color:var(--ink)}
+.link{background:none;border:0;padding:8px 0;font:600 16px Hind,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.boxes{display:flex;gap:5px}
+.boxes i{flex:1;height:14px;border:2px solid var(--ink);background:none}
+.boxes i.on{background:var(--ink)}.boxes i.bad{background:var(--red);border-color:var(--red)}.boxes i.now{background:#fff}
+.q{font-size:44px;line-height:.98;font-weight:700;text-wrap:balance;min-height:88px;display:flex;align-items:flex-end}
+.who{font-size:19px;font-weight:600;min-height:54px;display:flex;align-items:center;gap:10px}
+.opts{background:#fff;border:2px solid var(--ink)}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px 7px;border:0;border-top:2px solid var(--ink);background:none;color:var(--ink);font-size:23px;line-height:1.08;font-weight:500;text-align:left;cursor:pointer}
+.opt:first-child{border-top:0}
+.opt b{flex:none;width:28px;height:28px;border:2px solid var(--ink);margin-top:-3px;font-size:28px;line-height:20px;text-align:center}
+@media(hover:hover){.opt:not([disabled]):hover{background:#f1f0fb}}
+.opt.pick b::after{content:"✓"}
+.opt.right{background:var(--ink);color:#fff}.opt.right b{border-color:#fff}.opt.right b::after{content:"✓"}
+.opt.wrong{color:var(--red);text-decoration:line-through}.opt.wrong b{border-color:var(--red)}.opt.wrong b::after{content:"✕";font-size:20px}
+.stamp{display:inline-block;color:var(--red);border:5px double var(--red);font-size:34px;line-height:1;font-weight:700;padding:9px 12px 4px;transform:rotate(-7deg);filter:url(#ink);text-align:center}
+.thunk{animation:thunk .28s cubic-bezier(.3,0,.9,.6) .35s both}
+@keyframes thunk{from{opacity:0;transform:rotate(4deg) scale(2.4)}60%{opacity:1}to{opacity:1;transform:rotate(-7deg) scale(1)}}
+.big{font-size:92px;line-height:.8;font-weight:700}.big small{font-size:40px}
+.list{background:#fff;border:2px solid var(--ink)}
+.list>*{display:flex;align-items:center;gap:12px;padding:10px 12px;border-top:2px solid var(--ink)}
+.list>*:first-child{border-top:0}
+.list .n{flex:1;font-weight:600;overflow-wrap:anywhere}.list .n span{display:block;font-weight:400;font-size:15px}
+.list .s{font:700 32px/1 Khand,sans-serif;padding-top:5px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;font-weight:600;max-width:90vw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-height:700px){.q{font-size:36px;min-height:72px}.opt{min-height:54px;font-size:21px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.6"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
+<main id="app"></main>
+<script>
+// Each question works both ways: "what did they pick?" and "what about you?"
+const Q=[
+['Phone hits 4%',['Full panic, finds a charger','Low power mode, carries on','Lets it die in peace','It is always at 4%']],
+['Replies to texts',['Within a minute','Replies in their head','In 3 to 5 working days','Only with memes']],
+['Everyone is meeting at 7. Arrives',['6:50','7:40, was "5 min away" at 7','Cancels at 6:55','Nobody told them the plan']],
+['Salary or pocket money goes on',['Food','Clothes','Gadgets','No clue, it just goes']],
+['Gets out of bed',['On the first alarm','On the ninth alarm','Before the alarm, annoyingly','When the day is basically over']],
+['Auto driver asks for ₹50 extra',['Pays and hates it','Fights to the death','Walks off slowly, waiting to be called back','Cancels and books an app cab']],
+['One slice of pizza left',['Takes it. No guilt','Asks everyone first','Cuts it into tiny pieces','Stares until someone offers it']],
+['Find them at a wedding',['At the chaat counter','On the dance floor','Hiding from relatives','Near the exit']],
+['Chai or coffee',['Chai','Coffee','Both, it is a problem','Neither']],
+['In a fight',['Goes silent','Sends paragraphs','Says "fine"','Thinks of the best reply 3 days later']],
+['Phone gallery is mostly',['Screenshots','Selfies','Food','Memes nobody asked for']],
+['Crush says hi',['Says hi, like a normal person','Says "you too"','Tells four friends','Pretends not to hear']],
+['Worst habit',['Overthinking','Being late','Never saying what is wrong','Claims to have none']],
+['A totally free Sunday',['Sleeps through it','Out all day','One series, start to finish','Plans a lot, does nothing']],
+['Wins ₹1 crore. First move',['Quits everything','Tells nobody','Books a trip','Calls mom']],
+['Spice level',['Says medium, then cries','Extra spicy or why bother','No spice at all','Green chilli on the side']],
+['In a zombie attack, lasts',['10 minutes','One week','Till the end','Joins the zombies']],
+['On a long train ride',['Window seat or nothing','Asleep on the top berth','Eating since the first station','Friends with the whole coach']],
+['Has cried at',['A movie','An airport','An ad, honestly','Nobody has seen it happen']],
+['Ex texts "hey"',['Replies "hey"','Blocks','Screenshot to the group','Already texted first']],
+['Unknown number calling',['Picks up','Watches it ring','Checks Truecaller first','Calls back next week']],
+['Deadline is tomorrow',['Finished it last week','All-nighter','Starts in the morning','What deadline?']],
+['In the car',['Plays the music','Drives','Asleep in 5 minutes','Does the navigating, badly']],
+['On a trip',['Made a spreadsheet','Goes wherever','Only there for the food','Only there for the photos']],
+['Ordering at a restaurant',['Same thing every time','The weirdest thing on the menu','Asks the waiter to decide','Regrets it, eats yours']],
+['Most scared of',['Lizards','Being alone','Phone calls','Mom using the full name']],
+['Can be bribed with',['Food','Money','Compliments','Gossip']],
+['When the bill comes',['Splits it to the rupee','Pays and forgets','Pays and reminds you daily','Is in the washroom']],
+['Watching a movie at home',['Asleep by interval','"Wait, who is that?"','Guesses the ending out loud','On the phone throughout']],
+['Your birthday wish from them',['12:00 sharp','A long text by evening','Just a story','Two days late']],
+['At a party, lasts',['Till the lights come on','Two hours','Cancels before leaving home','Depends who is there']],
+['Gets arrested for',['A stupid bet','Fighting for a friend','Road rage','Something they still deny']],
+['Hidden talent',['Singing','Cooking','Finding anyone online','Sleeping anywhere']],
+['India match is on',['Screams at the TV','Checks the score once','Knows better than the coach','Asks who is playing']],
+['Someone takes out a camera',['Poses instantly','Hides','Offers to take the photo','Ruins it on purpose']],
+['Shows love with',['Food','Reels, 30 a day','Time','Insults']],
+['Their room right now',['Spotless','Clothes live on the chair','Crime scene','Messy, but knows where everything is']],
+['Most used app',['Instagram','YouTube','WhatsApp','A food delivery app']],
+['Lies most about',['Being on the way','Having eaten','Being fine','Having read the message']],
+['Gets a new haircut',['Posts it','Cap for two weeks','Nobody notices, gets upset','Same cut since school']]
+];
+const N=10,app=document.getElementById('app'),base=location.origin+location.pathname;
+const clean=(s,n)=>String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,n);
+const rid=()=>Math.random().toString(36).slice(2,8);
+const int=(v,a,b)=>Math.max(a,Math.min(b,Math.floor(+v)||0));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('pk_'+k))||d}catch(e){return d}},set(k,v){try{localStorage.setItem('pk_'+k,JSON.stringify(v))}catch(e){}}};
+
+// ---- links: everything travels inside the link, scrambled so answers can't be read at a glance
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach((c,i)=>s+=String.fromCharCode(c^((i*7+91)&255)));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec(t){try{const s=atob(t.replace(/-/g,'+').replace(/_/g,'/')),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i)^((i*7+91)&255);return JSON.parse(new TextDecoder().decode(b))}catch(e){return null}}
+function readQuiz(o){
+  if(!o||typeof o.q!=='string')return null;const qs=[];
+  for(let i=0;i+2<o.q.length&&qs.length<15;i+=3){const k=parseInt(o.q.substr(i,2),36),a=+o.q[i+2];if(Q[k]&&Q[k][1][a]!=null)qs.push({k,t:Q[k][0],o:Q[k][1],a})}
+  (Array.isArray(o.c)?o.c:[]).slice(0,3).forEach(c=>{if(Array.isArray(c)&&Array.isArray(c[1])&&c[1].length>1)qs.push({t:clean(c[0],80),o:c[1].slice(0,4).map(x=>clean(x,50)),a:int(c[2],0,c[1].length-1)})});
+  return qs.length?{id:clean(o.i,10),n:clean(o.n,20)||'Someone',f:int(o.f,0,99999),qs,raw:{i:clean(o.i,10),n:clean(o.n,20),f:int(o.f,0,99999),q:o.q.slice(0,45),c:o.c}}:null;
+}
+const readResult=o=>o&&o.r&&+o.t>0?{r:clean(o.r,10),i:clean(o.i,10),o:clean(o.o,20),n:clean(o.n,20)||'Someone',f:int(o.f,0,99999),s:int(o.s,0,20),t:int(o.t,1,20),m:int(o.m,0,20),g:clean(o.g,20)}:null;
+const quizLink=q=>base+'#q='+enc(q),resultLink=r=>base+'#r='+enc(r);
+
+// ---- passport photo, drawn from one number
+function faceSvg(f){
+  let x=f*7919+17;const p=n=>{x=(x*48271)%2147483647;return Math.floor(x/7)%n};
+  const skin=['#f3c9a0','#e0a877','#c98a58','#a86c42','#7d4c2d'][p(5)],hair=['#17131f','#2c1a12','#4a2a18','#17131f'][p(4)],shirt=['#cf1f33','#ffffff','#f4b81e','#2f8f5b','#221c6b'][p(5)],style=p(7),brow=p(3),eye=p(4),spec=p(3)===0,lip=p(6),mouth=p(5);
+  const I='#221c6b',cap='<path d="M27 52Q24 20 50 20Q76 20 73 52Q69 38 60 36L40 36Q31 38 27 52Z" fill="'+hair+'"/>';
+  const back={2:'<path d="M23 50Q20 16 50 16Q80 16 77 50L81 98L19 98Z" fill="'+hair+'"/>',3:'<circle cx="50" cy="15" r="10" fill="'+hair+'"/>',4:[24,30,40,50,60,70,76].map((c,i)=>'<circle cx="'+c+'" cy="'+[42,30,22,19,22,30,42][i]+'" r="11" fill="'+hair+'"/>').join('')}[style]||'';
+  const front={0:cap,1:'<path d="M27 52Q22 18 56 19Q79 22 73 52Q71 40 64 33Q46 42 31 39Z" fill="'+hair+'"/>',2:cap,3:cap,4:'',5:'<path d="M28 54Q25 42 30 38L32 52ZM72 54Q75 42 70 38L68 52Z" fill="'+hair+'"/>',6:'<path d="M27 50L26 28L34 32L38 16L46 28L54 14L59 28L68 18L70 32L76 30L73 50Q68 37 50 37Q32 37 27 50Z" fill="'+hair+'"/>'}[style];
+  const e=s=>{const c=50+s*9;return eye===0?'<circle cx="'+c+'" cy="54" r="2.6" fill="'+I+'"/>':eye===1?'<path d="M'+(c-4)+' 54h8" stroke="'+I+'" stroke-width="2.6"/>':eye===2?'<circle cx="'+c+'" cy="54" r="4.4" fill="#fff"/><circle cx="'+(c+1)+'" cy="54.5" r="2.3" fill="'+I+'"/>':'<path d="M'+(c-4)+' 55q4 -5 8 0" stroke="'+I+'" stroke-width="2.4" fill="none"/>'};
+  const b=s=>{const c=50+s*9,t=[0,2.5,-2.5][brow]*s;return '<path d="M'+(c-5)+' '+(46-t)+'L'+(c+5)+' '+(46+t)+'" stroke="'+hair+'" stroke-width="2.6"/>'};
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="300" height="360"><rect width="100" height="120" fill="#8fd0f4"/>'+back+'<path d="M12 120Q14 92 40 90L60 90Q86 92 88 120Z" fill="'+shirt+'"/><path d="M41 74h18v16q-9 9 -18 0Z" fill="'+skin+'"/><path d="M41 80q9 7 18 0v4q-9 7 -18 0Z" fill="#000" opacity=".15"/><circle cx="27.500" cy="56" r="5" fill="'+skin+'"/><circle cx="72.500" cy="56" r="5" fill="'+skin+'"/><path d="M28 48Q28 30 50 30Q72 30 72 48L71 62Q67 82 50 82Q33 82 29 62Z" fill="'+skin+'"/>'+front+b(-1)+b(1)+e(-1)+e(1)+'<path d="M50 55l-3 8h5" stroke="#000" opacity=".3" stroke-width="2" fill="none"/>'+(lip===0?'<path d="M37 68Q44 62 50 66Q56 62 63 68Q56 71 50 68Q44 71 37 68Z" fill="'+hair+'"/>':lip===1?'<path d="M29 60Q31 84 50 85Q69 84 71 60Q66 68 50 67Q34 68 29 60Z" fill="'+hair+'"/>':'')+['<path d="M43 73q7 5 14 0" stroke="#7a1f2b" stroke-width="2.4" fill="none"/>','<path d="M43 74h14" stroke="#7a1f2b" stroke-width="2.4"/>','<path d="M43 71h14q-1 7 -7 7t-7 -7Z" fill="#fff" stroke="#7a1f2b" stroke-width="1.500"/>','<path d="M44 75q7 -4 13 -2" stroke="#7a1f2b" stroke-width="2.4" fill="none"/>','<ellipse cx="50" cy="74" rx="3.500" ry="3" fill="#7a1f2b"/>'][mouth]+(spec?'<g fill="none" stroke="'+I+'" stroke-width="2.2"><circle cx="41" cy="54" r="7.500"/><circle cx="59" cy="54" r="7.500"/><path d="M48.500 53h3M33.500 53l-5 -2M66.500 53l5 -2"/></g>':'')+'</svg>';
+}
+
+// ---- small helpers
+function h(tag,props,...kids){
+  const [name,...cls]=tag.split('.'),e=document.createElement(name);if(cls.length)e.className=cls.join(' ');
+  Object.entries(props||{}).forEach(([k,v])=>{if(k.startsWith('on'))e[k]=v;else if(k==='html')e.innerHTML=v;else if(v!=null&&v!==false)e.setAttribute(k,v===true?'':v)});
+  kids.flat(3).forEach(c=>{if(c!=null&&c!==false)e.append(c)});return e;
+}
+const photo=(f,s)=>h('div.photo'+(s?'.s':''),{html:faceSvg(f),'aria-hidden':'true'});
+function show(...kids){document.body.classList.remove('you');app.replaceChildren(h('div.stack',null,kids));scrollTo(0,0)}
+function toast(t){const e=h('div.toast',{role:'status'},t);document.body.append(e);setTimeout(()=>e.remove(),2200)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){prompt('Copy this link',t)}}
+function sendButtons(label,text,link,cls){
+  const full=text+'\n'+link;
+  return [h('a.btn'+(cls||''),{href:'https://wa.me/?text='+encodeURIComponent(full),target:'_blank',rel:'noopener'},label+' on WhatsApp'),
+    h('div.row',null,h('button.link',{onclick:()=>copy(full)},'Copy link'),navigator.share?h('button.link',{onclick:()=>navigator.share({text:full}).catch(()=>{})},'Send somewhere else'):null)];
+}
+const verdict=(s,t)=>{const r=s/t;return r>=.9?'KNOWS TOO MUCH':r>=.7?'ASLI DOST':r>=.5?'JUST ABOUT A FRIEND':r>=.3?'MET ONCE, MAYBE':'AAP KAUN?'};
+const shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mine=()=>store.get('mine',{}),results=id=>store.get('res',{})[id]||[];
+function saveMine(q){const m=mine();m[q.i]=q;store.set('mine',m)}
+
+// ---- name and photo, used by both the maker and the friend
+function idForm(button,go){
+  const me=store.get('me',{n:'',f:Math.floor(Math.random()*99999)});let f=me.f;
+  const pic=h('button.photo',{html:faceSvg(f),'aria-label':'Change photo',onclick:()=>{f=Math.floor(Math.random()*99999);pic.innerHTML=faceSvg(f)}});
+  const input=h('input',{id:'nm',maxlength:20,placeholder:'Type it here',autocomplete:'given-name',value:me.n,oninput:()=>b.disabled=!clean(input.value,20)});
+  const b=h('button.btn',{type:'submit'},button);b.disabled=!me.n;
+  return h('form.stack',{onsubmit:e=>{e.preventDefault();const n=clean(input.value,20);if(!n)return;store.set('me',{n,f});go({n,f})}},
+    h('div.card.row',null,h('div',null,pic,h('button.link',{type:'button',onclick:()=>pic.onclick()},'Not me')),h('div',{style:'flex:1;min-width:0'},h('label',{for:'nm'},'Your name'),input)),b);
+}
+
+// ---- screens
+function home(){
+  const m=Object.values(mine());
+  show(h('h1',null,'Pehchaan Kaun?'),h('p',null,'Pick 10 answers about yourself. Send the link. See which friend actually knows you.'),idForm('Start',make),
+    m.length?[h('h2.gap',null,'Your quizzes'),h('div.list',null,m.reverse().map(q=>h('div',null,photo(q.f,1),h('div.n',null,q.n,h('span',null,results(q.i).length+' scores in')),h('button.link',{onclick:()=>board(q.i)},'Open'))))]:null);
+}
+function options(o,pick){return h('div.opts',null,o.map((t,i)=>h('button.opt',{onclick:()=>pick(i)},h('b'),h('span',null,t))))}
+function mark(box,i,cls){box.children[i].classList.add(cls);[...box.children].forEach(b=>b.disabled=true)}
+function progress(list,i,n){const e=h('div.boxes',{role:'img','aria-label':'Question '+(i+1)+' of '+n});for(let k=0;k<n;k++)e.append(h('i'+(k<i?(list[k]?'.on':'.bad'):k===i?'.now':'')));return e}
+function make(me){
+  const deck=shuffled(Q.map((_,k)=>k)),ans=[];let at=0;
+  (function step(){
+    if(ans.length===N){const q={i:rid(),n:me.n,f:me.f,q:ans.map(a=>a[0].toString(36).padStart(2,'0')+a[1]).join('')};saveMine(q);return board(q.i,true)}
+    const k=deck[at];
+    const box=options(Q[k][1],i=>{mark(box,i,'pick');ans.push([k,i]);at++;setTimeout(step,260)});
+    show(progress(Array(N).fill(1),ans.length,N),h('div.who',null,'Be honest, '+me.n),h('div.q',null,Q[k][0]),box,
+      deck.length-at>N-ans.length?h('button.link',{onclick:()=>{deck.splice(at,1);step()}},'Skip this one'):null);
+    document.body.classList.add('you');
+  })();
+}
+function board(id,fresh){
+  const q=mine()[id];if(!q)return home();
+  const list=results(id).slice().sort((a,b)=>b.s/b.t-a.s/a.t),n=q.q.length/3+(q.c||[]).length,top=Math.ceil(n*.7);
+  show(h('div.row',null,photo(q.f),h('div.stack',null,h('h2',null,fresh?'Your quiz is ready':'Who knows '+q.n+'?'),h('p',null,n+' questions'+(list.length?', '+list.length+(list.length>1?' friends':' friend')+' so far':'')))),
+    sendButtons('Send my quiz',n+' questions about me. You are not getting '+top+'.',quizLink(q)),
+    h('h2.gap',null,'Scores'),
+    list.length?h('div.list',null,list.map(r=>h('div',null,photo(r.f,1),h('div.n',null,r.n,h('span',null,verdict(r.s,r.t).toLowerCase().replace(/^./,c=>c.toUpperCase()))),h('div.s',null,r.s+'/'+r.t))))
+      :h('div.card',null,h('p',null,'Empty for now. When a friend finishes, they get a button to send you their score. Open that link and they show up here.')),
+    list.length>1?h('button.btn.alt',{onclick:()=>{const t='Who knows '+q.n+' best\n'+list.map((r,i)=>(i+1)+'. '+r.n+' '+r.s+'/'+r.t).join('\n');navigator.share?navigator.share({text:t+'\n'+quizLink(q)}).catch(()=>{}):copy(t+'\n'+quizLink(q))}},'Send the scoreboard'):null,
+    h('div.gap',null,(q.c||[]).length<3?h('button.link',{onclick:()=>custom(id)},'Add your own question'):null),
+    h('button.link',{onclick:home},'Make another quiz'));
+}
+function custom(id){
+  let right=0;const q=h('input',{id:'cq',maxlength:80,placeholder:'My most embarrassing moment'}),os=[0,1,2,3].map(i=>h('input',{maxlength:50,placeholder:'Option '+(i+1)+(i>1?', if you want':''),'aria-label':'Option '+(i+1)}));
+  const ticks=os.map((o,i)=>h('input',{type:'radio',name:'r',style:'width:24px;height:24px;flex:none;accent-color:#221c6b','aria-label':'Option '+(i+1)+' is the right answer',onchange:()=>right=i}));ticks[0].checked=true;
+  show(h('h2',null,'Your own question'),h('p',null,'Tick the one that is true. If you already sent the link, send it again after this.'),
+    h('div.card.stack',null,h('label',{for:'cq'},'Question'),q,os.map((o,i)=>h('div.row',{style:'align-items:center'},ticks[i],o))),
+    h('button.btn',{onclick:()=>{const t=clean(q.value,80),all=os.map(o=>clean(o.value,50)),list=all.filter(Boolean);if(!t||list.length<2)return toast('Write the question and at least 2 options');if(!all[right])return toast('The ticked option is empty');const z=mine()[id];z.c=(z.c||[]).concat([[t,list,list.indexOf(all[right])]]);saveMine(z);board(id)}},'Add question'),
+    h('button.link',{onclick:()=>board(id)},'Back'));
+}
+function intro(z){
+  const done=store.get('done',{})[z.id];if(done)return finish(z,done);
+  show(h('div.row',null,photo(z.f),h('h1',{style:'font-size:54px;overflow-wrap:anywhere'},'How well do you know '+z.n+'?')),
+    h('p',null,z.n+' answered '+z.qs.length+' questions. Guess each one, then answer it for yourself. Your answers become your own quiz.'),idForm('Start guessing',me=>play(z,me)));
+}
+function play(z,me){
+  const ok=[],g=[],own=[];let i=0;
+  (function step(){
+    if(i===z.qs.length){
+      const s=ok.filter(Boolean).length,std=z.qs.filter(q=>q.k!=null),m=std.filter((q,j)=>own[j]===q.a).length;
+      const r={r:rid(),i:z.id,o:z.n,n:me.n,f:me.f,s,t:z.qs.length,m,g:g.join('')},d=store.get('done',{});
+      if(own.length){r.q=rid();saveMine({i:r.q,n:me.n,f:me.f,q:std.map((q,j)=>q.k.toString(36).padStart(2,'0')+own[j]).join('')})}
+      d[z.id]=r;store.set('done',d);return finish(z,r,true);
+    }
+    const q=z.qs[i],who=h('div.who',null,photo(z.f,1),'What did '+z.n+' pick?'),hold=h('div');
+    const guess=options(q.o,p=>{
+      const hit=p===q.a;g.push(p);ok.push(hit);mark(guess,q.a,'right');if(!hit)guess.children[p].classList.add('wrong');
+      who.lastChild.textContent=hit?'Yes, that is '+z.n:'Nope. This is '+z.n;if(navigator.vibrate)navigator.vibrate(hit?30:[40,50,40]);
+      setTimeout(()=>{
+        if(q.k==null){i++;return step()}
+        document.body.classList.add('you');who.replaceChildren(photo(me.f,1),'And you, '+me.n+'?');
+        const self=options(q.o,a=>{mark(self,a,'pick');own.push(a);i++;setTimeout(step,260)});hold.replaceChildren(self);
+      },hit?900:1400);
+    });
+    hold.append(guess);show(progress(ok,i,z.qs.length),who,h('div.q',null,q.t),hold);
+  })();
+}
+function finish(z,r,fresh){
+  const own=r.q&&mine()[r.q],std=z.qs.filter(q=>q.k!=null).length,wrong=z.qs.map((q,i)=>[q,+r.g[i]]).filter(([q,p])=>p!==q.a);
+  show(h('div.card.stack',null,h('div.row',null,photo(r.f),h('div.stack',{style:'min-width:0'},h('h2',{style:'overflow-wrap:anywhere'},r.n+' on '+z.n),h('div.big',null,String(r.s),h('small',null,'/'+r.t)))),
+      h('div',{style:'text-align:center;padding:6px 0 4px'},h('div.stamp'+(fresh?'.thunk':''),null,verdict(r.s,r.t))),
+      std?h('p',null,'You and '+z.n+' gave the same answer on '+r.m+' of '+std+'.'):null),
+    sendButtons('Send score to '+z.n,'I got '+r.s+'/'+r.t+' on your quiz.',resultLink({r:r.r,i:r.i,o:r.o,n:r.n,f:r.f,s:r.s,t:r.t,m:r.m,g:r.g})),
+    own?[h('h2.gap',null,'Now make them guess you'),h('p',null,'Your answers are already a quiz. Send it back to '+z.n+', or to everyone.'),sendButtons('Send my quiz',own.q.length/3+' questions about me. You are not getting '+Math.ceil(own.q.length/3*.7)+'.',quizLink(own)),h('button.link',{onclick:()=>board(own.i)},'See my scoreboard')]:null,
+    h('h2.gap',null,wrong.length?'What you got wrong':'You got everything right'),
+    wrong.length?h('div.list',null,wrong.map(([q,p])=>h('div',null,h('div.n',null,q.t,h('span',null,'You said: '+q.o[p]),h('span',null,z.n+': '+q.o[q.a]))))):null,
+    h('button.link',{onclick:()=>saveCard(z,r)},'Save my card as a picture'));
+}
+function arrived(r){ // a friend's score link
+  const known=mine()[r.i];
+  if(known){const all=store.get('res',{}),l=all[r.i]=all[r.i]||[];if(!l.some(x=>x.r===r.r)){l.push(r);store.set('res',all)}}
+  show(h('div.card.stack',null,h('div.row',null,photo(r.f),h('div.stack',{style:'min-width:0'},h('h2',{style:'overflow-wrap:anywhere'},r.n+' on '+r.o),h('div.big',null,String(r.s),h('small',null,'/'+r.t)))),h('div',{style:'text-align:center;padding:6px 0 4px'},h('div.stamp.thunk',null,verdict(r.s,r.t)))),
+    known?[h('p',null,r.n+' is on your scoreboard.'),h('button.btn',{onclick:()=>board(r.i)},'See the scoreboard')]
+      :[h('p',null,'If this is your quiz, open the link in the same browser you made it in to add the score to your board.'),h('button.btn',{onclick:home},'Make your own quiz')]);
+}
+
+// ---- picture of the result, for stories
+async function saveCard(z,r){
+  try{await Promise.all([document.fonts.load('700 80px Khand'),document.fonts.load('600 40px Hind')])}catch(e){}
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),ink='#221c6b';
+  x.fillStyle='#f7b3c5';x.fillRect(0,0,1080,1350);x.fillStyle=ink;x.font='700 130px Khand,sans-serif';x.fillText('Pehchaan Kaun?',80,190);
+  x.fillStyle='#fff';x.fillRect(80,260,920,830);x.strokeStyle=ink;x.lineWidth=6;x.strokeRect(80,260,920,830);
+  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(faceSvg(r.f));await im.decode().catch(()=>{});x.drawImage(im,130,310,300,360);x.strokeRect(130,310,300,360);
+  const fit=(t,px,w)=>{do{x.font='700 '+px+'px Khand,sans-serif';px-=4}while(x.measureText(t).width>w&&px>30)};
+  x.fillStyle=ink;fit(r.n+' on '+z.n,84,500);x.fillText(r.n+' on '+z.n,475,385);x.font='700 300px Khand,sans-serif';x.fillText(String(r.s),470,650);const w=x.measureText(String(r.s)).width;x.font='700 120px Khand,sans-serif';x.fillText('/'+r.t,480+w,650);
+  x.save();x.translate(540,875);x.rotate(-.1);x.fillStyle=x.strokeStyle='#cf1f33';x.textAlign='center';const v=verdict(r.s,r.t);fit(v,130,700);const sw=x.measureText(v).width/2+45;x.fillText(v,0,48);x.lineWidth=10;x.strokeRect(-sw,-90,sw*2,175);x.lineWidth=4;x.strokeRect(-sw+14,-76,sw*2-28,147);x.restore();
+  x.fillStyle=ink;x.font='600 44px Hind,sans-serif';x.fillText(base.replace(/^https?:\/\//,'').replace(/\/$/,''),80,1200);
+  c.toBlob(async b=>{const f=new File([b],'pehchaan-kaun.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=h('a',{href:URL.createObjectURL(b),download:'pehchaan-kaun.png'});a.click();toast('Saved')},'image/png');
+}
+
+function route(){
+  const m=location.hash.match(/^#([qr])=([\w-]+)/);if(!m)return home();
+  const o=dec(m[2]);
+  if(m[1]==='r'){const r=readResult(o);if(r)return arrived(r)}
+  else{const z=readQuiz(o);if(z)return mine()[z.id]?board(z.id):intro(z)}
+  show(h('h2',null,'This link is broken'),h('p',null,'Part of it is missing. Ask your friend to send it again.'),h('button.btn',{onclick:()=>{location.hash='';home()}},'Make your own quiz'));
+}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
